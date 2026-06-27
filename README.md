@@ -14,8 +14,6 @@ Files of interest:
 - `SimpleRailwayServer.java` / `SimpleRailwayClient.java` — new, trimmed-down versions for quick testing
 - `BookingRequest.java` — serializable booking object used by both clients and servers
 - `BankersSeatAllocator.java` — allocator that performs a safety check before allocation
-- `BookingManager.java` — original manager implementation (kept for reference)
-- `eh.java` — unrelated calculator example (can be ignored)
 
 Requirements
 
@@ -43,11 +41,6 @@ java SimpleRailwayServer
 java SimpleRailwayClient
 ```
 
-Follow the prompts. If the server is local, press Enter to accept defaults for host and port.
-
-Notes
-
-- The `Simple` pair is intended for learning and manual testing. It uses the same `BookingRequest` and the `BankersSeatAllocator` as the main server so behaviour will be consistent.
-- You can still run the original `RailwayServer`/`RailwayClient` if you prefer the more feature-complete flow.
+Follow the prompts.And just press enter when prompted for server/ports
 
 If you want, I can also remove the older implementations and keep only the simplified versions — tell me which option you prefer.

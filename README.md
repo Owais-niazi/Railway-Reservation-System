@@ -1,109 +1,53 @@
 # Railway Reservation System
+This repository contains a small Java-based railway reservation demo. It keeps the original learning features but adds a simpler server/client pair for easy testing and study.
 
-## Introduction
+Core features kept:
 
-This project is a Railway Reservation System developed in Java. It demonstrates concepts such as client-server communication, multithreading, priority scheduling, and safe resource allocation. Users can send booking requests through a client application, while the server processes and manages reservations.
+- Multiple booking worker threads
+- Banker's-algorithm style safety check for seat allocation
+- VIP priority scheduling for bookings
+- Client-server communication over sockets
 
-## Features
+Files of interest:
 
-* Client-server communication using sockets
-* Multi-threaded request handling
-* VIP booking priority support
-* Safe seat allocation
-* Simple console-based interface
+- `RailwayServer.java` / `RailwayClient.java` — original, more detailed implementation
+- `SimpleRailwayServer.java` / `SimpleRailwayClient.java` — new, trimmed-down versions for quick testing
+- `BookingRequest.java` — serializable booking object used by both clients and servers
+- `BankersSeatAllocator.java` — allocator that performs a safety check before allocation
+- `BookingManager.java` — original manager implementation (kept for reference)
+- `eh.java` — unrelated calculator example (can be ignored)
 
-## Files Included
+Requirements
 
-### RailwayServer.java
+- Java JDK 17 or newer
 
-Handles incoming booking requests from clients.
+Compile
 
-### RailwayClient.java
-
-Allows users to connect to the server and submit booking requests.
-
-### BookingRequest.java
-
-Stores customer and booking information.
-
-### BookingManager.java
-
-Manages booking requests and processes them using threads.
-
-### BankersSeatAllocator.java
-
-Checks seat availability and ensures safe allocation.
-
-### eh.java
-
-Simple calculator program (not part of the railway reservation system).
-
-## Requirements
-
-* Java JDK 17 or later
-* Any Java IDE (VS Code, IntelliJ IDEA, Eclipse, etc.)
-
-## Compilation
-
-Open a terminal in the project folder and run:
+Run this in the project folder:
 
 ```bash
 javac *.java
 ```
 
-## Running the Project
+Quick run (simple server/client)
 
-### Step 1: Start the Server
-
-```bash
-java RailwayServer
-```
-
-### Step 2: Start the Client
-
-Open another terminal and run:
+1) Start the simple server in one terminal:
 
 ```bash
-java RailwayClient
+java SimpleRailwayServer
 ```
 
-Enter the required booking details when prompted.
+2) Start the simple client in a second terminal:
 
-## Sample Input
-
-```text
-Customer Name: Alice
-VIP Booking: Yes
-Sleeper Seats: 1
-AC Seats: 0
-First Class Seats: 0
+```bash
+java SimpleRailwayClient
 ```
 
-## Sample Output
+Follow the prompts. If the server is local, press Enter to accept defaults for host and port.
 
-```text
-Booking Confirmed
-```
+Notes
 
-Other possible outputs:
+- The `Simple` pair is intended for learning and manual testing. It uses the same `BookingRequest` and the `BankersSeatAllocator` as the main server so behaviour will be consistent.
+- You can still run the original `RailwayServer`/`RailwayClient` if you prefer the more feature-complete flow.
 
-```text
-Request Denied: Seats not available
-```
-
-```text
-Booking Failed: Unsafe seat allocation
-```
-
-## Concepts Used
-
-* Java Sockets
-* Multithreading
-* Priority Queue
-* Object Serialization
-* Banker's Algorithm
-* Exception Handling
-
-## Conclusion
-
-This project provides a basic implementation of a railway reservation system while demonstrating important Java, Networking, and Operating System concepts in a simple and practical way.
+If you want, I can also remove the older implementations and keep only the simplified versions — tell me which option you prefer.
